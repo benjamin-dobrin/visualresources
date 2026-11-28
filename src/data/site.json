@@ -1,0 +1,99 @@
+{
+  "name": "Visual Resources",
+  "tagline": "The production partner behind the brands you walk past.",
+  "description": "Visual Resources is a print production partner based in Philadelphia and New York. One producer takes your signage, graphics and environments from file to installed, in one location or fifty, anywhere in the country.",
+  "email": "hello@visualresources.net",
+  "booking_url": "",
+  "form_endpoint": "https://script.google.com/macros/s/AKfycbxG8k13JeykSqdn6kvCq1zEWlSfU4inFGwMXHIwv5FZBbiQDY3dRouDyD2SHJLE0sJVJQ/exec",
+  "stats": [
+    {
+      "label": "Locations installed",
+      "value": "[—]"
+    },
+    {
+      "label": "States",
+      "value": "[—]"
+    },
+    {
+      "label": "Contact, start to finish",
+      "value": "One"
+    }
+  ],
+  "client_logos": [
+    {
+      "name": "Philadelphia Phillies",
+      "src": "/logos/phillies.svg",
+      "mark": true
+    },
+    {
+      "name": "Merck",
+      "src": "/logos/merck.svg"
+    },
+    {
+      "name": "Jefferson Health",
+      "src": "/logos/jefferson-health.png"
+    },
+    {
+      "name": "6abc",
+      "src": "/logos/6abc.svg"
+    },
+    {
+      "name": "Ricoh",
+      "src": "/logos/ricoh.svg"
+    },
+    {
+      "name": "DonorPerfect",
+      "src": "/logos/donorperfect.svg"
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "[Quote from a marketing director about a rollout: what usually goes wrong across forty sites, and didn't.]",
+      "name": "[Name]",
+      "title": "[Title]",
+      "company": "[Company]"
+    }
+  ],
+  "cities": [
+    {
+      "name": "Philadelphia",
+      "state": "PA",
+      "lat": 39.9526,
+      "lon": -75.1652,
+      "base": true
+    },
+    {
+      "name": "New York",
+      "state": "NY",
+      "lat": 40.7128,
+      "lon": -74.006,
+      "base": true
+    }
+  ],
+  "client_names": [
+    "Philadelphia Phillies",
+    "Merck",
+    "DonorPerfect",
+    "Jefferson Health",
+    "6abc Action News",
+    "Ricoh",
+    "Leblon"
+  ],
+  "contact": {
+    "name": "Jonathan Goldring",
+    "role": "Producer",
+    "office": "484 351 8100",
+    "office_tel": "+14843518100",
+    "cell": "484 686 2564",
+    "cell_tel": "+14846862564",
+    "address": [
+      "400 Stenton Ave, Suite 202",
+      "Plymouth Meeting, PA 19462"
+    ]
+  },
+  "hero_image": "/media/site/hero.jpg",
+  "hero_alt": "Large-format exterior banner installed on the façade of Citizens Bank Park, Philadelphia",
+  "install_image": "/media/site/install-day.jpg",
+  "install_alt": "Crew on a boom lift installing a building-sized banner",
+  "logo_treatment": "ink"
+}
