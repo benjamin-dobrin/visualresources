@@ -26,14 +26,14 @@ jobs:
       - run: npm ci
       - name: Build
         env:
-          # Production (the owner's repo) serves at the root of visualresources.net.
+          # Production (the original repo, not a fork) serves at the root of visualresources.net.
           # Any fork serves as a preview at https://<owner>.github.io/<repo>/ and is marked noindex.
-          ASTRO_SITE: ${{ github.repository == 'visualresources/visualresources' && 'https://visualresources.net' || format('https://{0}.github.io', github.repository_owner) }}
-          ASTRO_BASE: ${{ github.repository == 'visualresources/visualresources' && '/' || format('/{0}', github.event.repository.name) }}
-          PUBLIC_NOINDEX: ${{ github.repository != 'visualresources/visualresources' }}
+          ASTRO_SITE: ${{ !github.event.repository.fork && 'https://visualresources.net' || format('https://{0}.github.io', github.repository_owner) }}
+          ASTRO_BASE: ${{ !github.event.repository.fork && '/' || format('/{0}', github.event.repository.name) }}
+          PUBLIC_NOINDEX: ${{ github.event.repository.fork }}
         run: npm run build
       - name: Custom domain (production only)
-        if: github.repository == 'visualresources/visualresources'
+        if: ${{ !github.event.repository.fork }}
         run: echo visualresources.net > dist/CNAME
       - uses: actions/upload-pages-artifact@v3
         with:
