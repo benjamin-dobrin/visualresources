@@ -1,9 +1,17 @@
 {
+  "links": {
+    "work": "Work",
+    "rollouts": "Rollouts",
+    "about": "About",
+    "start": "Start a project"
+  },
   "nav": {
-    "where": "PHL · NYC · NATIONWIDE"
+    "where": "PHL · NYC · NATIONWIDE",
+    "menu_button": "Menu"
   },
   "footer": {
-    "line": "Philadelphia · New York · Nationwide by design"
+    "line": "Philadelphia · New York · Nationwide by design",
+    "cell_suffix": "(cell)"
   },
   "hero": {
     "eyebrow": "Print production · Philadelphia & New York & Boston · Nationwide",
@@ -16,6 +24,13 @@
   },
   "home": {
     "work_heading": "Selected work"
+  },
+  "proof_sheet": {
+    "all_work_link": "All work",
+    "home_label": "PROOF SHEET 01",
+    "work_page_label": "PROOF SHEET · ALL",
+    "frame_singular": "FRAME",
+    "frame_plural": "FRAMES"
   },
   "pillars": {
     "eyebrow": "What we take off your plate",
@@ -41,6 +56,11 @@
     "lede": "One producer, one schedule, one set of approved proofs. Regional fabrication keeps freight short and install windows honest. Completion photos from every site before you see an invoice.",
     "link": "How a rollout runs",
     "map_photo_or_video": ""
+  },
+  "map": {
+    "bases_caption": "Bases · Philadelphia & New York",
+    "install_cities_suffix": "install cities",
+    "no_install_cities_caption": "Install cities added as jobs complete"
   },
   "process": {
     "eyebrow": "How it works",
@@ -74,11 +94,48 @@
     "heading_on_rollouts_page": "Planning a rollout? Start here.",
     "heading_on_work_pages": "Need something like this?",
     "lede": "A file, a photo of the wall, a deadline. A producer replies within one business day with next steps and a ballpark.",
-    "booking_label": "Book 15 minutes with a producer"
+    "booking_label": "Book 15 minutes with a producer",
+    "office_label": "office",
+    "cell_label": "cell",
+    "form": {
+      "name_label": "Your name",
+      "company_label": "Company",
+      "email_label": "Email",
+      "phone_label": "Phone",
+      "job_label": "What are you working on?",
+      "job_choices": "Open or refresh a location\nRoll out to multiple locations\nTrade show or event\nCampaign, retail or OOH graphics\nBrand an interior\nConstruction site or barricade\nFilm, TV or photo set\nAgency production partner\nNot sure yet — need guidance",
+      "where_label": "Where",
+      "where_placeholder": "City / site — nationwide OK",
+      "deadline_label": "Deadline",
+      "deadline_choices": "ASAP / rush\nWithin a month\n1–3 months\nJust exploring",
+      "budget_label": "Budget range (optional)",
+      "budget_choices": "Under $1,000\n$1,000 – $5,000\n$5,000 – $15,000\n$15,000 – $50,000\n$50,000+\nNot sure",
+      "details_label": "Details",
+      "files_label": "Files",
+      "files_placeholder": "Paste a Drive, Dropbox or WeTransfer link",
+      "choose_prompt": "Select one…",
+      "send_button": "Send to a producer",
+      "sending_button": "Sending…",
+      "sent_message": "Received. A producer will be in touch within one business day.",
+      "error_before_email": "Something went wrong. Please email",
+      "error_after_email": "instead."
+    }
   },
   "work_index": {
     "eyebrow": "Work",
     "heading": "Everything we've put up"
+  },
+  "work_page": {
+    "back_link": "← All work",
+    "specs_heading": "Job specs",
+    "client_label": "Client",
+    "location_label": "Location",
+    "application_label": "Application",
+    "spec_label": "Spec",
+    "year_label": "Year",
+    "brief_heading": "The brief",
+    "what_we_did_heading": "What we did",
+    "result_heading": "The result"
   },
   "about": {
     "eyebrow": "About",
@@ -167,5 +224,14 @@
         "value": "Completion photos from every site before the invoice"
       }
     ]
+  },
+  "applications": {
+    "environments": "Environments & interiors",
+    "exterior": "Exterior & storefront",
+    "events": "Events & exhibits",
+    "campaign": "Campaign & retail graphics",
+    "construction": "Construction & site",
+    "film": "Film & set",
+    "vehicles": "Vehicle graphics"
   }
 }

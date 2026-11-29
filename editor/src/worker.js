@@ -206,7 +206,7 @@ async function commitChanges(github, env, textChanges, photoChanges) {
     const parent = keys.reduce((node, key) => (node == null ? undefined : node[key]), editedFiles.get(repoPath));
     // Only existing text values can change, so an edit can never add or restructure content.
     if (parent == null || typeof parent[lastKey] !== 'string') throw new EditorError(`"${field}" is not an editable part of the site.`);
-    return { fileId, parent, lastKey };
+    return { fileId, keyPath, parent, lastKey };
   }
 
   for (const change of textChanges) {
@@ -216,7 +216,7 @@ async function commitChanges(github, env, textChanges, photoChanges) {
   }
 
   for (const [index, change] of photoChanges.entries()) {
-    const { fileId, parent, lastKey } = await fieldLocation(change.field);
+    const { fileId, keyPath, parent, lastKey } = await fieldLocation(change.field);
     const bytes = base64ToBytes(change.base64);
     const extension = mediaExtension(bytes);
     // Only fields named "..._photo_or_video" can show a video; every other photo slot is image-only.
@@ -226,11 +226,17 @@ async function commitChanges(github, env, textChanges, photoChanges) {
       throw new EditorError(isAllowedVideo ? 'The video is too large. Use one under 25 MB.' : 'One of the photos is too large. Use a photo under 10 MB.');
     }
     const fileName = `${lastKey}-${Date.now()}-${index}.${extension}`;
+    const isClientLogo = fileId === 'site' && keyPath.startsWith('client_logos.');
     const folder = mediaFolderForFile(fileId);
-    // Photos go through the site's image optimisation from src/media; videos are served as they are from public/.
-    const repoFolder = isAllowedVideo ? `public/media/${folder}` : `src/media/${folder}`;
-    newPhotoFiles.push({ path: `${repoFolder}/${fileName}`, base64: change.base64 });
-    parent[lastKey] = `/media/${folder}/${fileName}`;
+    // Photos go through the site's image optimisation from src/media; videos and client logos
+    // are served as they are from public/.
+    const { repoPath, siteUrl } = isClientLogo
+      ? { repoPath: `public/logos/${fileName}`, siteUrl: `/logos/${fileName}` }
+      : isAllowedVideo
+        ? { repoPath: `public/media/${folder}/${fileName}`, siteUrl: `/media/${folder}/${fileName}` }
+        : { repoPath: `src/media/${folder}/${fileName}`, siteUrl: `/media/${folder}/${fileName}` };
+    newPhotoFiles.push({ path: repoPath, base64: change.base64 });
+    parent[lastKey] = siteUrl;
   }
 
   const files = [

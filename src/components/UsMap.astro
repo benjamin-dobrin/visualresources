@@ -5,7 +5,7 @@
  * the same parameters, so adding a city is one line of JSON.
  */
 import map from '../data/us-map.json';
-import { site } from '../lib/site';
+import { site, pages } from '../lib/site';
 
 type City = { name: string; state: string; lat: number; lon: number; base?: boolean };
 const cities = site.cities as City[];
@@ -39,8 +39,8 @@ const installs = pins.length - bases;
     ))}
   </svg>
   <figcaption class="mono">
-    <span><i class="sw base"></i> Base{bases === 1 ? '' : 's'} · Philadelphia &amp; New York</span>
-    <span><i class="sw"></i> {installs ? `${installs} install cities` : 'Install cities added as jobs complete'}</span>
+    <span><i class="sw base"></i> <span data-edit="pages:map.bases_caption">{pages.map.bases_caption}</span></span>
+    <span><i class="sw"></i> {installs ? <>{installs} <span data-edit="pages:map.install_cities_suffix">{pages.map.install_cities_suffix}</span></> : <span data-edit="pages:map.no_install_cities_caption">{pages.map.no_install_cities_caption}</span>}</span>
   </figcaption>
 </figure>
 
