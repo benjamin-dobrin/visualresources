@@ -1,22 +1,17 @@
 ---
-const steps = [
-  { n: '1', title: 'Brief', body: 'Files, a photo of the space, or a sentence. Site survey if it needs one.', get: 'You get: scope and ballpark within one business day' },
-  { n: '2', title: 'Spec & proof', body: 'Materials recommended and explained. Proofs revised until approved.', get: 'You get: fixed quote, proof PDF, color drawdown' },
-  { n: '3', title: 'Production', body: 'The right fabricator for the job. We inspect before anything ships.', get: 'You get: QC photos, tracking, a dated schedule' },
-  { n: '4', title: 'Install', body: 'Certified crews, permits handled, punch list closed.', get: 'You get: completion photos and sign-off from every site' },
-];
+import { pages } from '../lib/site';
 ---
 <section class="process wrap">
   <div class="head">
-    <p class="k">How it works</p>
-    <h2 class="h-display">Four stages. Something concrete at each one.</h2>
+    <p class="k" data-edit="pages:process.eyebrow">{pages.process.eyebrow}</p>
+    <h2 class="h-display" data-edit="pages:process.heading">{pages.process.heading}</h2>
   </div>
   <div class="ledger">
-    {steps.map((s, i) => (
+    {pages.process.steps.map((s, i) => (
       <div class="row">
-        <span class:list={['serif', 'n', { red: i === 0 }]}>{s.n}</span>
-        <div class="what"><h3 class="serif">{s.title}</h3><p>{s.body}</p></div>
-        <span class="spec">{s.get}</span>
+        <span class:list={['serif', 'n', { red: i === 0 }]}>{i + 1}</span>
+        <div class="what"><h3 class="serif" data-edit={`pages:process.steps.${i}.title`}>{s.title}</h3><p data-edit={`pages:process.steps.${i}.body`}>{s.body}</p></div>
+        <span class="spec" data-edit={`pages:process.steps.${i}.deliverable`}>{s.deliverable}</span>
       </div>
     ))}
   </div>

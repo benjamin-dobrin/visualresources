@@ -1,0 +1,16 @@
+{
+  // Cloudflare Worker that serves the click-to-edit editor. Deploy with `npm run deploy` from this folder.
+  "name": "visualresources-editor",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "rules": [
+    // The in-browser editor script is sent to the browser as-is, not run in the Worker.
+    { "type": "Text", "globs": ["**/*.browser.js"], "fallthrough": false }
+  ],
+  "vars": {
+    "WEBSITE_REPO": "benjamin-dobrin/visualresources",
+    "WEBSITE_BRANCH": "main",
+    "LIVE_SITE": "https://visualresources.net"
+  }
+}

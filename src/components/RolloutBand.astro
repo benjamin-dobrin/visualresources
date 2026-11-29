@@ -1,20 +1,20 @@
 ---
 import UsMap from './UsMap.astro';
-import { site, url } from '../lib/site';
-interface Props { link?: boolean; eyebrow?: string }
-const { link = true, eyebrow = 'Rollouts & national installation' } = Astro.props;
+import { site, pages, url } from '../lib/site';
+interface Props { link?: boolean; eyebrow?: string; eyebrowEdit?: string }
+const { link = true, eyebrow = pages.rollout_band.eyebrow, eyebrowEdit = 'pages:rollout_band.eyebrow' } = Astro.props;
 ---
 <section class="rollout wrap">
   <div class="copy">
-    <p class="k k-red">{eyebrow}</p>
-    <h2 class="display">Forty locations should feel like one project.</h2>
-    <p class="lede">One producer, one schedule, one set of approved proofs. Regional fabrication keeps freight short and install windows honest. Completion photos from every site before you see an invoice.</p>
+    <p class="k k-red" data-edit={eyebrowEdit}>{eyebrow}</p>
+    <h2 class="display" data-edit="pages:rollout_band.heading">{pages.rollout_band.heading}</h2>
+    <p class="lede" data-edit="pages:rollout_band.lede">{pages.rollout_band.lede}</p>
     <div class="stats">
       {site.stats.map((s, i) => (
-        <div class:list={{ first: i === 0 }}><span class="display val">{s.value}</span><span class="k">{s.label}</span></div>
+        <div class:list={{ first: i === 0 }}><span class="display val" data-edit={`site:stats.${i}.value`}>{s.value}</span><span class="k" data-edit={`site:stats.${i}.label`}>{s.label}</span></div>
       ))}
     </div>
-    {link && <a class="link-rule" href={url('/rollouts/')}>How a rollout runs</a>}
+    {link && <a class="link-rule" href={url('/rollouts/')} data-edit="pages:rollout_band.link">{pages.rollout_band.link}</a>}
   </div>
   <div class="mapwrap"><UsMap /></div>
 </section>

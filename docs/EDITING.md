@@ -1,14 +1,14 @@
 # Editing the website
 
-You don't need to touch any code. Everything on the site that changes — projects,
-photos, phone numbers, the map, the client list — is edited through a form at
-**[app.pagescms.org](https://app.pagescms.org)**.
+You don't need to touch any code.
 
-Sign in with GitHub, open the `visualresources` repository, and you'll see two things
-in the sidebar: **Work** and **Site details**.
+**Changing text and photos:** open the website editor (ask Ben for the link and password).
+It shows the real site. Click any outlined text and type; use **Replace photo** on a photo.
+When you're done, press **Publish**. The live site updates in about 2 minutes.
 
-Every change you save is published automatically. The site rebuilds itself and the new
-version is live in about a minute.
+**Adding or removing projects, reordering them, or changing the map** is done through the
+form at **[app.pagescms.org](https://app.pagescms.org)**: sign in with GitHub, open the
+`visualresources` repository, and use **Work** or **Site details** in the sidebar.
 
 ---
 

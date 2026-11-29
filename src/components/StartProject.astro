@@ -1,8 +1,8 @@
 ---
 import CropMarks from './CropMarks.astro';
-import { site } from '../lib/site';
-interface Props { heading?: string; eyebrow?: string; page?: boolean }
-const { heading = 'Send what you have. Rough is fine.', eyebrow = 'Start a project', page = false } = Astro.props;
+import { site, pages, telHref } from '../lib/site';
+interface Props { heading?: string; headingEdit?: string; page?: boolean }
+const { heading = pages.start.heading, headingEdit = 'pages:start.heading', page = false } = Astro.props;
 const jobs = [
   'Open or refresh a location',
   'Roll out to multiple locations',
@@ -18,16 +18,16 @@ const jobs = [
 <section class:list={['start', 'wrap', { page }]} id="start">
   <CropMarks color="rgba(246,242,234,0.75)" inset="clamp(9px, 2.2vw, 24px)" size="clamp(16px, 3vw, 22px)" />
   <div class="copy">
-    <p class="k">{eyebrow}</p>
-    {page ? <h1 class="display">{heading}</h1> : <h2 class="display">{heading}</h2>}
-    <p class="lede">A file, a photo of the wall, a deadline. A producer replies within one business day with next steps and a ballpark.</p>
+    <p class="k" data-edit="pages:start.eyebrow">{pages.start.eyebrow}</p>
+    {page ? <h1 class="display" data-edit={headingEdit}>{heading}</h1> : <h2 class="display" data-edit={headingEdit}>{heading}</h2>}
+    <p class="lede" data-edit="pages:start.lede">{pages.start.lede}</p>
     <div class="talk" id="talk">
-      {site.booking_url ? <a class="book" href={site.booking_url}>Book 15 minutes with a producer</a> : <span class="book">Book 15 minutes with a producer</span>}
-      <span class="who">{site.contact.name}, {site.contact.role.toLowerCase()}</span>
-      <a class="mono" href={`tel:${site.contact.office_tel}`}>{site.contact.office} <span class="dim">office</span></a>
-      <a class="mono" href={`tel:${site.contact.cell_tel}`}>{site.contact.cell} <span class="dim">cell</span></a>
-      <a class="mono" href={`mailto:${site.email}`}>{site.email}</a>
-      <span class="mono addr">{site.contact.address.join(' · ')}</span>
+      {site.booking_url ? <a class="book" href={site.booking_url} data-edit="pages:start.booking_label">{pages.start.booking_label}</a> : <span class="book" data-edit="pages:start.booking_label">{pages.start.booking_label}</span>}
+      <span class="who"><span data-edit="site:contact.name">{site.contact.name}</span>, <span data-edit="site:contact.role">{site.contact.role.toLowerCase()}</span></span>
+      <a class="mono" href={telHref(site.contact.office)}><span data-edit="site:contact.office">{site.contact.office}</span> <span class="dim">office</span></a>
+      <a class="mono" href={telHref(site.contact.cell)}><span data-edit="site:contact.cell">{site.contact.cell}</span> <span class="dim">cell</span></a>
+      <a class="mono" href={`mailto:${site.email}`} data-edit="site:email">{site.email}</a>
+      <span class="mono addr">{site.contact.address.map((line, i) => <>{i > 0 && ' · '}<span data-edit={`site:contact.address.${i}`}>{line}</span></>)}</span>
     </div>
   </div>
   <form class="form" id="intake" method="post" action={site.form_endpoint} novalidate>

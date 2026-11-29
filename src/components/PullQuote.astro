@@ -6,11 +6,11 @@ const t = site.testimonials[0];
 ---
 {t && (
   <section class="quote wrap">
-    <Photo src={site.install_image} alt={site.install_alt} tone="steel" label="PHOTO — install day" class="pic" sizes="(max-width: 900px) 100vw, 40vw" />
+    <Photo src={site.install_image} alt={site.install_alt} tone="steel" label="PHOTO — install day" class="pic" sizes="(max-width: 900px) 100vw, 40vw" edit="site:install_image" />
     <blockquote>
       <CmykDots />
-      <p class="serif"><em>“{t.quote}”</em></p>
-      <cite class="mono">{t.name} · {t.title} · {t.company}</cite>
+      <p class="serif"><em>“<span data-edit="site:testimonials.0.quote">{t.quote}</span>”</em></p>
+      <cite class="mono"><span data-edit="site:testimonials.0.name">{t.name}</span> · <span data-edit="site:testimonials.0.title">{t.title}</span> · <span data-edit="site:testimonials.0.company">{t.company}</span></cite>
     </blockquote>
   </section>
 )}

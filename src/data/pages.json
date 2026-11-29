@@ -1,0 +1,152 @@
+{
+  "nav": {
+    "where": "PHL · NYC · NATIONWIDE"
+  },
+  "footer": {
+    "line": "Philadelphia · New York · Nationwide by design"
+  },
+  "hero": {
+    "eyebrow": "Print production · Philadelphia & New York · Nationwide",
+    "lede": "Design, fabrication, freight and install, handled by one producer, in one location or fifty.",
+    "primary_button": "Start a project",
+    "secondary_button": "Talk to a producer"
+  },
+  "trust": {
+    "label": "Trusted by"
+  },
+  "home": {
+    "work_heading": "Selected work"
+  },
+  "rollout_band": {
+    "eyebrow": "Rollouts & national installation",
+    "heading": "Forty locations should feel like one project.",
+    "lede": "One producer, one schedule, one set of approved proofs. Regional fabrication keeps freight short and install windows honest. Completion photos from every site before you see an invoice.",
+    "link": "How a rollout runs"
+  },
+  "process": {
+    "eyebrow": "How it works",
+    "heading": "Four stages. Something concrete at each one.",
+    "steps": [
+      {
+        "title": "Brief",
+        "body": "Files, a photo of the space, or a sentence. Site survey if it needs one.",
+        "deliverable": "You get: scope and ballpark within one business day"
+      },
+      {
+        "title": "Spec & proof",
+        "body": "Materials recommended and explained. Proofs revised until approved.",
+        "deliverable": "You get: fixed quote, proof PDF, color drawdown"
+      },
+      {
+        "title": "Production",
+        "body": "The right fabricator for the job. We inspect before anything ships.",
+        "deliverable": "You get: QC photos, tracking, a dated schedule"
+      },
+      {
+        "title": "Install",
+        "body": "Certified crews, permits handled, punch list closed.",
+        "deliverable": "You get: completion photos and sign-off from every site"
+      }
+    ]
+  },
+  "start": {
+    "eyebrow": "Start a project",
+    "heading": "Send what you have. Rough is fine.",
+    "heading_on_rollouts_page": "Planning a rollout? Start here.",
+    "heading_on_work_pages": "Need something like this?",
+    "lede": "A file, a photo of the wall, a deadline. A producer replies within one business day with next steps and a ballpark.",
+    "booking_label": "Book 15 minutes with a producer"
+  },
+  "work_index": {
+    "eyebrow": "Work",
+    "heading": "Everything we've put up"
+  },
+  "about": {
+    "eyebrow": "About",
+    "heading": "Fifteen years, one job at a time.",
+    "lede": "Visual Resources sits in the middle of everything a sign needs to exist: the client with an idea, the designer who shapes it, the printer and fabricator who build it, the crew who puts it up. One producer connects those dots on every job.",
+    "story": [
+      {
+        "heading": "How it started",
+        "body": "[Two or three paragraphs in your own voice: what you were doing before, the first sign job, why you built it alone, what Philadelphia means to the business. Specific details make this page memorable.]"
+      },
+      {
+        "heading": "How we work",
+        "body": "When you hire a big sign company, your project passes through a salesperson, a project manager, a designer and a subcontractor. When you hire us, you talk to the producer who specs it, sources it, checks it and makes sure it goes up straight.\n\nWe own no press, and that is the point. Over fifteen years we have built a network of printers, fabricators and installers across the country, and we choose the right one for each job with no capacity bias. Big-shop capability, small-shop accountability."
+      },
+      {
+        "heading": "What's next",
+        "body": "[The growth story: the team you are bringing on, and how the one-producer promise survives it.]"
+      }
+    ],
+    "portrait": "",
+    "facts": [
+      {
+        "label": "Founded",
+        "value": "2011, Philadelphia"
+      },
+      {
+        "label": "Office",
+        "value": "400 Stenton Ave, Suite 202, Plymouth Meeting, PA 19462"
+      },
+      {
+        "label": "Bases",
+        "value": "Philadelphia · New York"
+      },
+      {
+        "label": "Reach",
+        "value": "Nationwide, through a vetted network of fabricators and installers"
+      },
+      {
+        "label": "Insurance",
+        "value": "[Carried; certificate available for any site]"
+      },
+      {
+        "label": "Permits",
+        "value": "[We produce drawings and handle landlord and permit submissions]"
+      },
+      {
+        "label": "ADA",
+        "value": "[Compliant packages to code]"
+      },
+      {
+        "label": "Union",
+        "value": "[Union-capable installs in New York and Philadelphia, if applicable]"
+      }
+    ]
+  },
+  "rollouts": {
+    "eyebrow": "Rollouts & national installation",
+    "heading": "Same graphics, forty sites, one install window.",
+    "lede": "A rollout fails in the gaps between vendors: a proof approved in one region and not another, freight that arrives after the crew, a site nobody photographed. We close the gaps by owning the whole job.",
+    "band_eyebrow": "Where we work",
+    "ticket_eyebrow": "What every rollout gets",
+    "ticket_heading": "The job ticket",
+    "ticket": [
+      {
+        "label": "Producer",
+        "value": "One, start to finish"
+      },
+      {
+        "label": "Proof set",
+        "value": "One approved set for every site"
+      },
+      {
+        "label": "Fabrication",
+        "value": "Split by region so freight stays short"
+      },
+      {
+        "label": "Schedule",
+        "value": "One dated plan, shared before production"
+      },
+      {
+        "label": "Install",
+        "value": "Certified crews, permits handled"
+      },
+      {
+        "label": "Close-out",
+        "value": "Completion photos from every site before the invoice"
+      }
+    ]
+  }
+}

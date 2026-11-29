@@ -3,30 +3,23 @@ import Base from '../layouts/Base.astro';
 import RolloutBand from '../components/RolloutBand.astro';
 import ProcessLedger from '../components/ProcessLedger.astro';
 import StartProject from '../components/StartProject.astro';
-const ticket = [
-  ['Producer', 'One, start to finish'],
-  ['Proof set', 'One approved set for every site'],
-  ['Fabrication', 'Split by region so freight stays short'],
-  ['Schedule', 'One dated plan, shared before production'],
-  ['Install', 'Certified crews, permits handled'],
-  ['Close-out', 'Completion photos from every site before the invoice'],
-];
+import { pages } from '../lib/site';
 ---
 <Base title="Rollouts & national installation" description="Multi-location signage and graphics programs run by one producer: one proof set, regional fabrication, certified installers in every state, completion photos from every site.">
   <section class="intro wrap">
-    <p class="k k-red">Rollouts &amp; national installation</p>
-    <h1 class="display">Same graphics, forty sites, one install window.</h1>
-    <p class="lede">A rollout fails in the gaps between vendors: a proof approved in one region and not another, freight that arrives after the crew, a site nobody photographed. We close the gaps by owning the whole job.</p>
+    <p class="k k-red" data-edit="pages:rollouts.eyebrow">{pages.rollouts.eyebrow}</p>
+    <h1 class="display" data-edit="pages:rollouts.heading">{pages.rollouts.heading}</h1>
+    <p class="lede" data-edit="pages:rollouts.lede">{pages.rollouts.lede}</p>
   </section>
-  <RolloutBand link={false} eyebrow="Where we work" />
+  <RolloutBand link={false} eyebrow={pages.rollouts.band_eyebrow} eyebrowEdit="pages:rollouts.band_eyebrow" />
   <section class="ticket wrap">
-    <div class="head"><p class="k">What every rollout gets</p><h2 class="h-display">The job ticket</h2></div>
+    <div class="head"><p class="k" data-edit="pages:rollouts.ticket_eyebrow">{pages.rollouts.ticket_eyebrow}</p><h2 class="h-display" data-edit="pages:rollouts.ticket_heading">{pages.rollouts.ticket_heading}</h2></div>
     <dl>
-      {ticket.map(([k, v]) => <><dt class="mono">{k}</dt><dd class="serif">{v}</dd></>)}
+      {pages.rollouts.ticket.map((row, i) => <><dt class="mono" data-edit={`pages:rollouts.ticket.${i}.label`}>{row.label}</dt><dd class="serif" data-edit={`pages:rollouts.ticket.${i}.value`}>{row.value}</dd></>)}
     </dl>
   </section>
   <ProcessLedger />
-  <StartProject heading="Planning a rollout? Start here." />
+  <StartProject heading={pages.start.heading_on_rollouts_page} headingEdit="pages:start.heading_on_rollouts_page" />
 </Base>
 
 <style>

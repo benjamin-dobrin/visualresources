@@ -1,18 +1,18 @@
 ---
 import Photo from './Photo.astro';
 import CropMarks from './CropMarks.astro';
-import { site, url } from '../lib/site';
+import { site, pages, url } from '../lib/site';
 ---
 <section class="hero">
-  <Photo src={site.hero_image} alt={site.hero_alt} tone="warm" label="PHOTO — full-bleed hero" class="bg" sizes="100vw" loading="eager" />
+  <Photo src={site.hero_image} alt={site.hero_alt} tone="warm" label="PHOTO — full-bleed hero" class="bg" sizes="100vw" loading="eager" edit="site:hero_image" />
   <div class="card">
     <CropMarks />
-    <p class="k k-red">Print production · Philadelphia &amp; New York · Nationwide</p>
-    <h1 class="display">{site.tagline}</h1>
-    <p class="lede">Design, fabrication, freight and install, handled by one producer, in one location or fifty.</p>
+    <p class="k k-red" data-edit="pages:hero.eyebrow">{pages.hero.eyebrow}</p>
+    <h1 class="display" data-edit="site:tagline">{site.tagline}</h1>
+    <p class="lede" data-edit="pages:hero.lede">{pages.hero.lede}</p>
     <div class="actions">
-      <a class="btn btn-red" href={url('/start/')}>Start a project</a>
-      <a class="btn btn-outline" href={url('/start/#talk')}>Talk to a producer</a>
+      <a class="btn btn-red" href={url('/start/')} data-edit="pages:hero.primary_button">{pages.hero.primary_button}</a>
+      <a class="btn btn-outline" href={url('/start/#talk')} data-edit="pages:hero.secondary_button">{pages.hero.secondary_button}</a>
     </div>
   </div>
 </section>
