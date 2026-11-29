@@ -1,5 +1,5 @@
 ---
-import { url } from '../lib/site';
+import { pages, url } from '../lib/site';
 const links = [
   { href: '/work/', label: 'Work' },
   { href: '/rollouts/', label: 'Rollouts' },
@@ -19,7 +19,7 @@ const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, 
       ))}
     </ul>
     <div class="right">
-      <span class="mono where">PHL · NYC · NATIONWIDE</span>
+      <span class="mono where" data-edit="pages:nav.where">{pages.nav.where}</span>
       <a class="btn btn-red" href={url('/start/')}>Start a project</a>
     </div>
   </nav>

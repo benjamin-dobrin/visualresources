@@ -22,9 +22,8 @@ content:
     label: Work
     type: collection
     path: src/content/work
-    filename: '{primary}.md'
-    format: yaml-frontmatter
-    exclude: [README.md]
+    filename: '{primary}.json'
+    format: json
     view:
       fields: [title, client, city, featured, order]
       primary: title
@@ -112,10 +111,18 @@ content:
         label: Hide from the site
         type: boolean
         default: false
-      - name: body
-        label: The story
-        type: rich-text
-        description: "Keep the three headings: The brief, What we did, The result."
+      - name: brief
+        label: The brief
+        type: text
+        description: Who the client was, what they needed, and what made it hard. A blank line starts a new paragraph.
+      - name: what_we_did
+        label: What we did
+        type: text
+        description: The design direction, the materials and why, who fabricated it, how install day went.
+      - name: result
+        label: The result
+        type: text
+        description: The outcome in a sentence, plus a client quote if you have one.
 
   - name: site
     label: Site details
@@ -145,15 +152,8 @@ content:
           - name: office
             label: Office number, as shown
             type: string
-          - name: office_tel
-            label: Office number for tapping to call
-            type: string
-            description: Digits only with the country code, e.g. +14843518100.
           - name: cell
             label: Cell number, as shown
-            type: string
-          - name: cell_tel
-            label: Cell number for tapping to call
             type: string
           - name: address
             label: Address lines

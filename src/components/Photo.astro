@@ -15,12 +15,14 @@ interface Props {
   sizes?: string;
   class?: string;
   loading?: 'eager' | 'lazy';
+  /** Click-to-edit marker for the field holding this photo's path, e.g. "site:hero_image". */
+  edit?: string;
 }
-const { src, alt = '', label = 'Photo', tone = 'stone', sizes = '(max-width: 900px) 100vw, 50vw', class: cls = '', loading = 'lazy' } = Astro.props;
+const { src, alt = '', label = 'Photo', tone = 'stone', sizes = '(max-width: 900px) 100vw, 50vw', class: cls = '', loading = 'lazy', edit } = Astro.props;
 const img = typeof src === 'string' ? await resolveMedia(src) : src;
 const light = tone === 'light' || tone === 'sand';
 ---
-<div class:list={['photo', cls, { placeholder: !img, light: !img && light }]} data-tone={img ? undefined : tone}>
+<div class:list={['photo', cls, { placeholder: !img, light: !img && light }]} data-tone={img ? undefined : tone} data-edit-image={edit}>
   {img ? (
     <Image src={img} alt={alt} widths={[480, 960, 1440, 2000]} sizes={sizes} loading={loading} />
   ) : (

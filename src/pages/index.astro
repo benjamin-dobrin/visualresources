@@ -9,6 +9,7 @@ import ProcessLedger from '../components/ProcessLedger.astro';
 import PullQuote from '../components/PullQuote.astro';
 import StartProject from '../components/StartProject.astro';
 import { getCollection } from 'astro:content';
+import { pages } from '../lib/site';
 
 const work = (await getCollection('work', (w) => !w.data.draft && w.data.featured))
   .sort((a, b) => a.data.order - b.data.order)
@@ -18,7 +19,7 @@ const work = (await getCollection('work', (w) => !w.data.draft && w.data.feature
   <Hero />
   <TrustStrip />
   <Pillars />
-  <ProofSheet items={work} />
+  <ProofSheet items={work} heading={pages.home.work_heading} headingEdit="pages:home.work_heading" />
   <RolloutBand />
   <ProcessLedger />
   <PullQuote />

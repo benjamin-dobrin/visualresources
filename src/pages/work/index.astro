@@ -3,12 +3,13 @@ import Base from '../../layouts/Base.astro';
 import ProofSheet from '../../components/ProofSheet.astro';
 import StartProject from '../../components/StartProject.astro';
 import { getCollection } from 'astro:content';
+import { pages } from '../../lib/site';
 const work = (await getCollection('work', (w) => !w.data.draft)).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base title="Work" description="Signage, graphics and environments produced and installed by Visual Resources, in Philadelphia, New York and across the country.">
-  <div class="top wrap"><p class="k">Work</p></div>
-  <ProofSheet items={work} heading="Everything we've put up" sheet="PROOF SHEET · ALL" allLink={false} />
-  <StartProject heading="Need something like this?" />
+  <div class="top wrap"><p class="k" data-edit="pages:work_index.eyebrow">{pages.work_index.eyebrow}</p></div>
+  <ProofSheet items={work} heading={pages.work_index.heading} headingEdit="pages:work_index.heading" sheet="PROOF SHEET · ALL" allLink={false} />
+  <StartProject heading={pages.start.heading_on_work_pages} headingEdit="pages:start.heading_on_work_pages" />
 </Base>
 <style>
   .top { padding-top: 48px; }

@@ -2,37 +2,27 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import StartProject from '../components/StartProject.astro';
-const facts = [
-  ['Founded', '2011, Philadelphia'],
-  ['Office', '400 Stenton Ave, Suite 202, Plymouth Meeting, PA 19462'],
-  ['Bases', 'Philadelphia · New York'],
-  ['Reach', 'Nationwide, through a vetted network of fabricators and installers'],
-  ['Insurance', '[Carried; certificate available for any site]'],
-  ['Permits', '[We produce drawings and handle landlord and permit submissions]'],
-  ['ADA', '[Compliant packages to code]'],
-  ['Union', '[Union-capable installs in New York and Philadelphia, if applicable]'],
-];
+import { pages, paragraphs } from '../lib/site';
 ---
 <Base title="About" description="Visual Resources started in Philadelphia in 2011 and produces signage, graphics and environments for brands across the country, with one producer on every job.">
   <section class="intro wrap">
-    <p class="k k-red">About</p>
-    <h1 class="display">Fifteen years, one job at a time.</h1>
-    <p class="lede">Visual Resources sits in the middle of everything a sign needs to exist: the client with an idea, the designer who shapes it, the printer and fabricator who build it, the crew who puts it up. One producer connects those dots on every job.</p>
+    <p class="k k-red" data-edit="pages:about.eyebrow">{pages.about.eyebrow}</p>
+    <h1 class="display" data-edit="pages:about.heading">{pages.about.heading}</h1>
+    <p class="lede" data-edit="pages:about.lede">{pages.about.lede}</p>
   </section>
   <section class="story wrap">
     <div class="prose">
-      <h2>How it started</h2>
-      <p>[Two or three paragraphs in your own voice: what you were doing before, the first sign job, why you built it alone, what Philadelphia means to the business. Specific details make this page memorable.]</p>
-      <h2>How we work</h2>
-      <p>When you hire a big sign company, your project passes through a salesperson, a project manager, a designer and a subcontractor. When you hire us, you talk to the producer who specs it, sources it, checks it and makes sure it goes up straight.</p>
-      <p>We own no press, and that is the point. Over fifteen years we have built a network of printers, fabricators and installers across the country, and we choose the right one for each job with no capacity bias. Big-shop capability, small-shop accountability.</p>
-      <h2>What's next</h2>
-      <p>[The growth story: the team you are bringing on, and how the one-producer promise survives it.]</p>
+      {pages.about.story.map((section, i) => (
+        <>
+          <h2 data-edit={`pages:about.story.${i}.heading`}>{section.heading}</h2>
+          <div data-edit={`pages:about.story.${i}.body`} data-edit-multiline>{paragraphs(section.body).map((paragraph) => <p>{paragraph}</p>)}</div>
+        </>
+      ))}
     </div>
     <div class="side">
-      <Photo tone="sand" label="PHOTO — portrait, or the producer on site." class="portrait" sizes="(max-width: 900px) 100vw, 33vw" />
+      <Photo src={pages.about.portrait} tone="sand" label="PHOTO — portrait, or the producer on site." class="portrait" sizes="(max-width: 900px) 100vw, 33vw" edit="pages:about.portrait" />
       <dl>
-        {facts.map(([k, v]) => <><dt class="mono">{k}</dt><dd>{v}</dd></>)}
+        {pages.about.facts.map((fact, i) => <><dt class="mono" data-edit={`pages:about.facts.${i}.label`}>{fact.label}</dt><dd data-edit={`pages:about.facts.${i}.value`}>{fact.value}</dd></>)}
       </dl>
     </div>
   </section>

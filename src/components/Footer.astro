@@ -1,11 +1,11 @@
 ---
-import { site, url } from '../lib/site';
+import { site, pages, url, telHref } from '../lib/site';
 import CmykDots from './CmykDots.astro';
 ---
 <footer class="wrap">
   <div class="brand">
     <img src={url('/images/logo.svg')} alt="Visual Resources" width="119" height="44" />
-    <span class="mono line">Philadelphia · New York · Nationwide by design</span>
+    <span class="mono line" data-edit="pages:footer.line">{pages.footer.line}</span>
     <CmykDots />
   </div>
   <div class="cols">
@@ -16,10 +16,10 @@ import CmykDots from './CmykDots.astro';
       <li><a href={url('/start/')}>Start a project</a></li>
     </ul>
     <ul class="mono contact">
-      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-      <li><a href={`tel:${site.contact.office_tel}`}>{site.contact.office}</a></li>
-      <li><a href={`tel:${site.contact.cell_tel}`}>{site.contact.cell} (cell)</a></li>
-      <li class="addr">{site.contact.address.map((line) => <span>{line}</span>)}</li>
+      <li><a href={`mailto:${site.email}`} data-edit="site:email">{site.email}</a></li>
+      <li><a href={telHref(site.contact.office)} data-edit="site:contact.office">{site.contact.office}</a></li>
+      <li><a href={telHref(site.contact.cell)}><span data-edit="site:contact.cell">{site.contact.cell}</span> (cell)</a></li>
+      <li class="addr">{site.contact.address.map((line, i) => <span data-edit={`site:contact.address.${i}`}>{line}</span>)}</li>
     </ul>
   </div>
 </footer>

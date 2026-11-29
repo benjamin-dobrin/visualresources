@@ -5,14 +5,14 @@
  * weight so the row reads as one object. Deliberately static: a moving strip reads as a
  * short list being padded, and the map pin is the only motion this design should carry.
  */
-import { site, url } from '../lib/site';
+import { site, pages, url } from '../lib/site';
 
 const names = site.client_names as string[];
 const logos = (site.client_logos ?? []) as { name: string; src: string; mark?: boolean }[];
 const treatment = (site.logo_treatment ?? 'ink') as 'ink' | 'colour';
 ---
 <section class="trust wrap" aria-label="Clients">
-  <span class="k">Trusted by</span>
+  <span class="k" data-edit="pages:trust.label">{pages.trust.label}</span>
   {logos.length ? (
     <ul class:list={['logos', treatment]}>
       {logos.map((l) => (

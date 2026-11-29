@@ -3,16 +3,16 @@ import Photo from './Photo.astro';
 import { url, tones } from '../lib/site';
 import type { CollectionEntry } from 'astro:content';
 
-interface Props { items: CollectionEntry<'work'>[]; heading?: string; sheet?: string; allLink?: boolean; eyebrow?: string }
-const { items, heading = 'Selected work', sheet = 'PROOF SHEET 01', allLink = true, eyebrow } = Astro.props;
+interface Props { items: CollectionEntry<'work'>[]; heading: string; headingEdit: string; sheet?: string; allLink?: boolean; eyebrow?: string; eyebrowEdit?: string }
+const { items, heading, headingEdit, sheet = 'PROOF SHEET 01', allLink = true, eyebrow, eyebrowEdit } = Astro.props;
 const total = items.length;
 ---
 <section class="proof wrap">
   <div class="head">
     <div class="title">
-      {eyebrow && <p class="k">{eyebrow}</p>}
+      {eyebrow && <p class="k" data-edit={eyebrowEdit}>{eyebrow}</p>}
       <div class="row">
-        <h2 class="display">{heading}</h2>
+        <h2 class="display" data-edit={headingEdit}>{heading}</h2>
         <span class="mono sheet">{sheet} · {total} {total === 1 ? 'FRAME' : 'FRAMES'}</span>
       </div>
     </div>
@@ -22,9 +22,9 @@ const total = items.length;
     {items.map((w, i) => (
       <a class="frame" href={url(`/work/${w.id}/`)}>
         <span class="num mono"><span>{String(i + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span><span>{w.data.city.toUpperCase()}</span></span>
-        <Photo src={w.data.hero} alt={w.data.title} tone={tones[i % tones.length]} label={`PHOTO — ${w.data.title}`} class="thumb" sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 33vw" />
-        <h3 class="serif">{w.data.title}</h3>
-        <span class="spec">{w.data.specs}</span>
+        <Photo src={w.data.hero} alt={w.data.title} tone={tones[i % tones.length]} label={`PHOTO — ${w.data.title}`} class="thumb" sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 33vw" edit={`work/${w.id}:hero`} />
+        <h3 class="serif" data-edit={`work/${w.id}:title`}>{w.data.title}</h3>
+        <span class="spec" data-edit={`work/${w.id}:specs`}>{w.data.specs}</span>
       </a>
     ))}
   </div>

@@ -2,17 +2,16 @@
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import StartProject from '../../components/StartProject.astro';
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import { getImage } from 'astro:assets';
 import { resolveMedia } from '../../lib/media';
-import { applications, url } from '../../lib/site';
+import { applications, url, pages, paragraphs } from '../../lib/site';
 
 export async function getStaticPaths() {
   const work = await getCollection('work');
   return work.map((w) => ({ params: { slug: w.id }, props: { entry: w } }));
 }
 const { entry } = Astro.props;
-const { Content } = await render(entry);
 const d = entry.data;
 const place = [d.city, d.state].filter(Boolean).join(', ');
 // Share this project's own photo rather than the site-wide card.
@@ -25,26 +24,33 @@ const ogImage = heroImg
   <article class="case wrap">
     <a class="mono crumb" href={url('/work/')}>← All work</a>
     <p class="k k-red tag">{applications[d.application]} · {place}</p>
-    <h1 class="display">{d.title}</h1>
-    <Photo src={d.hero} alt={d.title} tone="stone" label={`PHOTO — hero. Your best wide shot of the finished ${d.title.toLowerCase()}.`} class="hero" sizes="100vw" loading="eager" />
+    <h1 class="display" data-edit={`work/${entry.id}:title`}>{d.title}</h1>
+    <Photo src={d.hero} alt={d.title} tone="stone" label={`PHOTO — hero. Your best wide shot of the finished ${d.title.toLowerCase()}.`} class="hero" sizes="100vw" loading="eager" edit={`work/${entry.id}:hero`} />
     <div class="body">
-      <div class="prose"><Content /></div>
+      <div class="prose">
+        <h2>The brief</h2>
+        <div data-edit={`work/${entry.id}:brief`} data-edit-multiline>{paragraphs(d.brief).map((paragraph) => <p>{paragraph}</p>)}</div>
+        <h2>What we did</h2>
+        <div data-edit={`work/${entry.id}:what_we_did`} data-edit-multiline>{paragraphs(d.what_we_did).map((paragraph) => <p>{paragraph}</p>)}</div>
+        <h2>The result</h2>
+        <div data-edit={`work/${entry.id}:result`} data-edit-multiline>{paragraphs(d.result).map((paragraph) => <p>{paragraph}</p>)}</div>
+      </div>
       <aside class="specs">
         <p class="mono head">Job specs</p>
         <dl>
-          <dt>Client</dt><dd>{d.client}</dd>
-          <dt>Location</dt><dd>{place}</dd>
+          <dt>Client</dt><dd data-edit={`work/${entry.id}:client`}>{d.client}</dd>
+          <dt>Location</dt><dd><span data-edit={`work/${entry.id}:city`}>{d.city}</span>{d.state && <>, <span data-edit={`work/${entry.id}:state`}>{d.state}</span></>}</dd>
           <dt>Application</dt><dd>{applications[d.application]}</dd>
-          <dt>Spec</dt><dd>{d.specs}</dd>
+          <dt>Spec</dt><dd data-edit={`work/${entry.id}:specs`}>{d.specs}</dd>
           {d.year && <><dt>Year</dt><dd>{d.year}</dd></>}
         </dl>
       </aside>
     </div>
     {d.gallery.length > 0 && (
-      <div class="gallery">{d.gallery.map((g) => <Photo src={g} alt={d.title} sizes="(max-width: 900px) 100vw, 50vw" />)}</div>
+      <div class="gallery">{d.gallery.map((g, i) => <Photo src={g} alt={d.title} sizes="(max-width: 900px) 100vw, 50vw" edit={`work/${entry.id}:gallery.${i}`} />)}</div>
     )}
   </article>
-  <StartProject heading="Need something like this?" />
+  <StartProject heading={pages.start.heading_on_work_pages} headingEdit="pages:start.heading_on_work_pages" />
 </Base>
 
 <style>

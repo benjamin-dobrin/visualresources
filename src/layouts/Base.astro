@@ -10,7 +10,7 @@ import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { site, url } from '../lib/site';
+import { site, url, telHref } from '../lib/site';
 
 interface Props { title?: string; description?: string; image?: string }
 const { title, description = site.description, image } = Astro.props;
@@ -29,7 +29,7 @@ const schema = {
   logo: new URL(url('/images/logo.svg'), Astro.site).href,
   image: ogImage.href,
   email: site.email,
-  telephone: c.office_tel,
+  telephone: telHref(c.office).replace('tel:', ''),
   foundingDate: '2011',
   founder: { '@type': 'Person', name: c.name },
   address: {
