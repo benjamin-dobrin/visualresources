@@ -17,11 +17,30 @@
   "home": {
     "work_heading": "Selected work"
   },
+  "pillars": {
+    "eyebrow": "What we take off your plate",
+    "heading": "You send a file, or an idea. We hand back an installed job.",
+    "items": [
+      {
+        "title": "Design & pre-press",
+        "body": "Concepts, site surveys, landlord and permit drawings, color-managed proofs."
+      },
+      {
+        "title": "Production",
+        "body": "The right fabricator for each job from a vetted national network. Inspected before it ships."
+      },
+      {
+        "title": "Logistics & install",
+        "body": "Freight, staging, certified crews in every state, completion photos from each site."
+      }
+    ]
+  },
   "rollout_band": {
     "eyebrow": "Rollouts & national installation",
     "heading": "Forty locations should feel like one project.",
     "lede": "One producer, one schedule, one set of approved proofs. Regional fabrication keeps freight short and install windows honest. Completion photos from every site before you see an invoice.",
-    "link": "How a rollout runs"
+    "link": "How a rollout runs",
+    "map_photo_or_video": ""
   },
   "process": {
     "eyebrow": "How it works",

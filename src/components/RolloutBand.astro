@@ -1,8 +1,11 @@
 ---
 import UsMap from './UsMap.astro';
+import Photo from './Photo.astro';
 import { site, pages, url } from '../lib/site';
 interface Props { link?: boolean; eyebrow?: string; eyebrowEdit?: string }
 const { link = true, eyebrow = pages.rollout_band.eyebrow, eyebrowEdit = 'pages:rollout_band.eyebrow' } = Astro.props;
+// Empty shows the animated map; otherwise a photo path, or a video path ending in .mp4.
+const mapReplacement = pages.rollout_band.map_photo_or_video;
 ---
 <section class="rollout wrap">
   <div class="copy">
@@ -16,7 +19,15 @@ const { link = true, eyebrow = pages.rollout_band.eyebrow, eyebrowEdit = 'pages:
     </div>
     {link && <a class="link-rule" href={url('/rollouts/')} data-edit="pages:rollout_band.link">{pages.rollout_band.link}</a>}
   </div>
-  <div class="mapwrap"><UsMap /></div>
+  <div class="mapwrap" data-edit-image="pages:rollout_band.map_photo_or_video" data-edit-accepts-video>
+    {mapReplacement.endsWith('.mp4') ? (
+      <video class="map-replacement" src={url(mapReplacement)} autoplay muted loop playsinline></video>
+    ) : mapReplacement ? (
+      <Photo src={mapReplacement} alt="" class="map-replacement" sizes="(max-width: 900px) 100vw, 50vw" />
+    ) : (
+      <UsMap />
+    )}
+  </div>
 </section>
 
 <style>
@@ -31,6 +42,7 @@ const { link = true, eyebrow = pages.rollout_band.eyebrow, eyebrowEdit = 'pages:
   .stats .k { font-size: 11px; }
   .link-rule { align-self: flex-start; }
   .mapwrap { grid-column: 7 / span 6; }
+  .mapwrap :global(.map-replacement) { display: block; width: 100%; aspect-ratio: 600 / 380; object-fit: cover; }
   @media (max-width: 900px) { .copy { grid-column: span 12; } .mapwrap { grid-column: span 12; max-width: 520px; } }
   /* Three figures in one even row rather than two-then-one. */
   @media (max-width: 680px) {

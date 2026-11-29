@@ -7,6 +7,7 @@
   // How long published text keeps being shown here while the live site rebuilds.
   const SHOW_PUBLISHED_TEXT_FOR_MS = 10 * 60 * 1000;
   const MAX_PHOTO_SIDE_PX = 2400;
+  const MAX_VIDEO_BYTES = 25 * 1024 * 1024;
   const BRAND_RED = '#c8102e';
 
   /** field marker ("pages:hero.lede") -> text not yet published. Kept across page loads. */
@@ -128,31 +129,49 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'website-editor-photo-button';
-    button.textContent = container.querySelector('img') ? 'Replace photo' : 'Add photo';
+    const acceptsVideo = container.hasAttribute('data-edit-accepts-video');
+    button.textContent = acceptsVideo ? 'Replace with photo or video' : container.querySelector('img') ? 'Replace photo' : 'Add photo';
     button.addEventListener('click', (event) => {
       event.preventDefault();
       event.stopPropagation();
-      choosePhoto(container.dataset.editImage);
+      choosePhoto(container.dataset.editImage, acceptsVideo);
     });
     container.append(button);
   }
 
-  function choosePhoto(field) {
-    const input = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*' });
+  function choosePhoto(field, acceptsVideo) {
+    const input = Object.assign(document.createElement('input'), { type: 'file', accept: acceptsVideo ? 'image/*,video/mp4' : 'image/*' });
     input.addEventListener('change', async () => {
       const file = input.files?.[0];
       if (!file) return;
+      const isVideo = file.type === 'video/mp4';
+      if (isVideo && file.size > MAX_VIDEO_BYTES) {
+        setStatus('That video is over 25 MB. Export a shorter or smaller MP4.', 'error');
+        return;
+      }
       try {
-        setStatus('Preparing photo…');
-        const { base64, previewUrl } = await shrinkPhoto(file);
+        setStatus(isVideo ? 'Preparing video…' : 'Preparing photo…');
+        // Videos are uploaded as they are; photos are shrunk first.
+        const { base64, previewUrl } = isVideo
+          ? { base64: await fileToBase64(file), previewUrl: URL.createObjectURL(file) }
+          : await shrinkPhoto(file);
         unpublishedPhotos.set(field, { base64 });
-        for (const container of document.querySelectorAll(`[data-edit-image="${CSS.escape(field)}"]`)) showPhoto(container, previewUrl);
+        for (const container of document.querySelectorAll(`[data-edit-image="${CSS.escape(field)}"]`)) showPhoto(container, previewUrl, isVideo);
         updateToolbar();
       } catch {
-        setStatus('That photo could not be opened. Try a JPG or PNG file.', 'error');
+        setStatus(acceptsVideo ? 'That file could not be opened. Try a JPG, PNG or MP4 file.' : 'That photo could not be opened. Try a JPG or PNG file.', 'error');
       }
     });
     input.click();
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(',')[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
   }
 
   /** Scales the photo down to at most MAX_PHOTO_SIDE_PX on its longest side and saves it as a JPG. */
@@ -168,27 +187,27 @@
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.85));
-    const dataUrl = await new Promise((resolve) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.readAsDataURL(blob);
-    });
-    return { base64: dataUrl.split(',')[1], previewUrl: URL.createObjectURL(blob) };
+    return { base64: await fileToBase64(blob), previewUrl: URL.createObjectURL(blob) };
   }
 
-  function showPhoto(container, previewUrl) {
-    let image = container.querySelector('img');
-    if (!image) {
-      image = document.createElement('img');
-      container.querySelector('.cap')?.remove();
+  function showPhoto(container, previewUrl, isVideo = false) {
+    const button = container.querySelector('.website-editor-photo-button');
+    const existingImage = container.querySelector('img');
+    if (existingImage && !isVideo) {
+      existingImage.removeAttribute('srcset');
+      existingImage.src = previewUrl;
+    } else {
+      // A placeholder, the animated map, or a switch between photo and video: replace what is shown.
+      const preview = isVideo
+        ? Object.assign(document.createElement('video'), { src: previewUrl, autoplay: true, muted: true, loop: true, playsInline: true })
+        : Object.assign(document.createElement('img'), { src: previewUrl });
+      preview.style.cssText = 'display:block;width:100%;height:100%;object-fit:cover;';
       container.classList.remove('placeholder');
       container.removeAttribute('data-tone');
-      container.prepend(image);
+      container.replaceChildren(preview, button);
     }
-    image.removeAttribute('srcset');
-    image.src = previewUrl;
     container.classList.add('website-editor-changed');
-    container.querySelector('.website-editor-photo-button').textContent = 'Replace photo';
+    if (!container.hasAttribute('data-edit-accepts-video')) button.textContent = 'Replace photo';
   }
 
   // Unpublished photos only live in this page, so warn before leaving it.
