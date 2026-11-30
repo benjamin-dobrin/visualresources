@@ -10,15 +10,15 @@ import CmykDots from './CmykDots.astro';
   </div>
   <div class="cols">
     <ul>
-      <li><a href={url('/work/')}>Work</a></li>
-      <li><a href={url('/rollouts/')}>Rollouts</a></li>
-      <li><a href={url('/about/')}>About</a></li>
-      <li><a href={url('/start/')}>Start a project</a></li>
+      <li><a href={url('/work/')} data-edit="pages:links.work">{pages.links.work}</a></li>
+      <li><a href={url('/rollouts/')} data-edit="pages:links.rollouts">{pages.links.rollouts}</a></li>
+      <li><a href={url('/about/')} data-edit="pages:links.about">{pages.links.about}</a></li>
+      <li><a href={url('/start/')} data-edit="pages:links.start">{pages.links.start}</a></li>
     </ul>
     <ul class="mono contact">
       <li><a href={`mailto:${site.email}`} data-edit="site:email">{site.email}</a></li>
       <li><a href={telHref(site.contact.office)} data-edit="site:contact.office">{site.contact.office}</a></li>
-      <li><a href={telHref(site.contact.cell)}><span data-edit="site:contact.cell">{site.contact.cell}</span> (cell)</a></li>
+      <li><a href={telHref(site.contact.cell)}><span data-edit="site:contact.cell">{site.contact.cell}</span> <span data-edit="pages:footer.cell_suffix">{pages.footer.cell_suffix}</span></a></li>
       <li class="addr">{site.contact.address.map((line, i) => <span data-edit={`site:contact.address.${i}`}>{line}</span>)}</li>
     </ul>
   </div>

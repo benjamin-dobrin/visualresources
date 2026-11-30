@@ -15,8 +15,8 @@ const treatment = (site.logo_treatment ?? 'ink') as 'ink' | 'colour';
   <span class="k" data-edit="pages:trust.label">{pages.trust.label}</span>
   {logos.length ? (
     <ul class:list={['logos', treatment]}>
-      {logos.map((l) => (
-        <li><img src={url(l.src)} alt={l.name} loading="lazy" data-mark={l.mark ? "" : undefined} /></li>
+      {logos.map((l, i) => (
+        <li data-edit-image={`site:client_logos.${i}.src`} data-edit-logo><img src={url(l.src)} alt={l.name} loading="lazy" data-mark={l.mark ? "" : undefined} /></li>
       ))}
     </ul>
   ) : (

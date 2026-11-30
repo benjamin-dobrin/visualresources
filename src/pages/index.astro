@@ -19,7 +19,7 @@ const work = (await getCollection('work', (w) => !w.data.draft && w.data.feature
   <Hero />
   <TrustStrip />
   <Pillars />
-  <ProofSheet items={work} heading={pages.home.work_heading} headingEdit="pages:home.work_heading" />
+  <ProofSheet items={work} heading={pages.home.work_heading} headingEdit="pages:home.work_heading" sheet={pages.proof_sheet.home_label} sheetEdit="pages:proof_sheet.home_label" />
   <RolloutBand />
   <ProcessLedger />
   <PullQuote />

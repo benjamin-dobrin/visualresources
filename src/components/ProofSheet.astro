@@ -1,10 +1,10 @@
 ---
 import Photo from './Photo.astro';
-import { url, tones } from '../lib/site';
+import { url, tones, pages } from '../lib/site';
 import type { CollectionEntry } from 'astro:content';
 
-interface Props { items: CollectionEntry<'work'>[]; heading: string; headingEdit: string; sheet?: string; allLink?: boolean; eyebrow?: string; eyebrowEdit?: string }
-const { items, heading, headingEdit, sheet = 'PROOF SHEET 01', allLink = true, eyebrow, eyebrowEdit } = Astro.props;
+interface Props { items: CollectionEntry<'work'>[]; heading: string; headingEdit: string; sheet: string; sheetEdit: string; allLink?: boolean; eyebrow?: string; eyebrowEdit?: string }
+const { items, heading, headingEdit, sheet, sheetEdit, allLink = true, eyebrow, eyebrowEdit } = Astro.props;
 const total = items.length;
 ---
 <section class="proof wrap">
@@ -13,10 +13,10 @@ const total = items.length;
       {eyebrow && <p class="k" data-edit={eyebrowEdit}>{eyebrow}</p>}
       <div class="row">
         <h2 class="display" data-edit={headingEdit}>{heading}</h2>
-        <span class="mono sheet">{sheet} · {total} {total === 1 ? 'FRAME' : 'FRAMES'}</span>
+        <span class="mono sheet"><span data-edit={sheetEdit}>{sheet}</span> · {total} {total === 1 ? <span data-edit="pages:proof_sheet.frame_singular">{pages.proof_sheet.frame_singular}</span> : <span data-edit="pages:proof_sheet.frame_plural">{pages.proof_sheet.frame_plural}</span>}</span>
       </div>
     </div>
-    {allLink && <a class="link-rule" href={url('/work/')}>All work</a>}
+    {allLink && <a class="link-rule" href={url('/work/')} data-edit="pages:proof_sheet.all_work_link">{pages.proof_sheet.all_work_link}</a>}
   </div>
   <div class="grid">
     {items.map((w, i) => (

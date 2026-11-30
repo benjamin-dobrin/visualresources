@@ -15,6 +15,7 @@ const SESSION_DAYS = 30;
 const PAGE_EDITOR_SCRIPT_PATH = '/__editor/page-editor.js';
 const MAX_TEXT_LENGTH = 5000;
 const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
+const MAX_VIDEO_BYTES = 25 * 1024 * 1024;
 
 /** Which repo file each marker prefix (`site:…`, `pages:…`, `work/<slug>:…`) refers to. */
 function repoPathForFile(fileId) {
@@ -205,7 +206,7 @@ async function commitChanges(github, env, textChanges, photoChanges) {
     const parent = keys.reduce((node, key) => (node == null ? undefined : node[key]), editedFiles.get(repoPath));
     // Only existing text values can change, so an edit can never add or restructure content.
     if (parent == null || typeof parent[lastKey] !== 'string') throw new EditorError(`"${field}" is not an editable part of the site.`);
-    return { fileId, parent, lastKey };
+    return { fileId, keyPath, parent, lastKey };
   }
 
   for (const change of textChanges) {
@@ -215,15 +216,27 @@ async function commitChanges(github, env, textChanges, photoChanges) {
   }
 
   for (const [index, change] of photoChanges.entries()) {
-    const { fileId, parent, lastKey } = await fieldLocation(change.field);
+    const { fileId, keyPath, parent, lastKey } = await fieldLocation(change.field);
     const bytes = base64ToBytes(change.base64);
-    if (bytes.length > MAX_PHOTO_BYTES) throw new EditorError('One of the photos is too large. Use a photo under 10 MB.');
-    const extension = photoExtension(bytes);
-    if (!extension) throw new EditorError('One of the photos is not a JPG, PNG or WebP image.');
+    const extension = mediaExtension(bytes);
+    // Only fields named "..._photo_or_video" can show a video; every other photo slot is image-only.
+    const isAllowedVideo = extension === 'mp4' && lastKey.endsWith('photo_or_video');
+    if (!extension || (extension === 'mp4' && !isAllowedVideo)) throw new EditorError('One of the photos is not a JPG, PNG or WebP image.');
+    if (bytes.length > (isAllowedVideo ? MAX_VIDEO_BYTES : MAX_PHOTO_BYTES)) {
+      throw new EditorError(isAllowedVideo ? 'The video is too large. Use one under 25 MB.' : 'One of the photos is too large. Use a photo under 10 MB.');
+    }
     const fileName = `${lastKey}-${Date.now()}-${index}.${extension}`;
+    const isClientLogo = fileId === 'site' && keyPath.startsWith('client_logos.');
     const folder = mediaFolderForFile(fileId);
-    newPhotoFiles.push({ path: `src/media/${folder}/${fileName}`, base64: change.base64 });
-    parent[lastKey] = `/media/${folder}/${fileName}`;
+    // Photos go through the site's image optimisation from src/media; videos and client logos
+    // are served as they are from public/.
+    const { repoPath, siteUrl } = isClientLogo
+      ? { repoPath: `public/logos/${fileName}`, siteUrl: `/logos/${fileName}` }
+      : isAllowedVideo
+        ? { repoPath: `public/media/${folder}/${fileName}`, siteUrl: `/media/${folder}/${fileName}` }
+        : { repoPath: `src/media/${folder}/${fileName}`, siteUrl: `/media/${folder}/${fileName}` };
+    newPhotoFiles.push({ path: repoPath, base64: change.base64 });
+    parent[lastKey] = siteUrl;
   }
 
   const files = [
@@ -246,12 +259,13 @@ function base64ToBytes(base64) {
   }
 }
 
-/** Identifies the image type from the file's first bytes, ignoring whatever the file claims to be. */
-function photoExtension(bytes) {
+/** Identifies the image or video type from the file's first bytes, ignoring whatever the file claims to be. */
+function mediaExtension(bytes) {
   const startsWith = (...signature) => signature.every((byte, i) => byte === null || bytes[i] === byte);
   if (startsWith(0xff, 0xd8, 0xff)) return 'jpg';
   if (startsWith(0x89, 0x50, 0x4e, 0x47)) return 'png';
   if (startsWith(0x52, 0x49, 0x46, 0x46, null, null, null, null, 0x57, 0x45, 0x42, 0x50)) return 'webp';
+  if (startsWith(null, null, null, null, 0x66, 0x74, 0x79, 0x70)) return 'mp4';
   return null;
 }
 

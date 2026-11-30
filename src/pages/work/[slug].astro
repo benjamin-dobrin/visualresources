@@ -22,27 +22,27 @@ const ogImage = heroImg
 ---
 <Base title={d.title} description={d.summary ?? `${d.title} — ${applications[d.application]} produced and installed by Visual Resources in ${place}.`} image={ogImage}>
   <article class="case wrap">
-    <a class="mono crumb" href={url('/work/')}>← All work</a>
-    <p class="k k-red tag">{applications[d.application]} · {place}</p>
+    <a class="mono crumb" href={url('/work/')} data-edit="pages:work_page.back_link">{pages.work_page.back_link}</a>
+    <p class="k k-red tag"><span data-edit={`pages:applications.${d.application}`}>{applications[d.application]}</span> · {place}</p>
     <h1 class="display" data-edit={`work/${entry.id}:title`}>{d.title}</h1>
     <Photo src={d.hero} alt={d.title} tone="stone" label={`PHOTO — hero. Your best wide shot of the finished ${d.title.toLowerCase()}.`} class="hero" sizes="100vw" loading="eager" edit={`work/${entry.id}:hero`} />
     <div class="body">
       <div class="prose">
-        <h2>The brief</h2>
+        <h2 data-edit="pages:work_page.brief_heading">{pages.work_page.brief_heading}</h2>
         <div data-edit={`work/${entry.id}:brief`} data-edit-multiline>{paragraphs(d.brief).map((paragraph) => <p>{paragraph}</p>)}</div>
-        <h2>What we did</h2>
+        <h2 data-edit="pages:work_page.what_we_did_heading">{pages.work_page.what_we_did_heading}</h2>
         <div data-edit={`work/${entry.id}:what_we_did`} data-edit-multiline>{paragraphs(d.what_we_did).map((paragraph) => <p>{paragraph}</p>)}</div>
-        <h2>The result</h2>
+        <h2 data-edit="pages:work_page.result_heading">{pages.work_page.result_heading}</h2>
         <div data-edit={`work/${entry.id}:result`} data-edit-multiline>{paragraphs(d.result).map((paragraph) => <p>{paragraph}</p>)}</div>
       </div>
       <aside class="specs">
-        <p class="mono head">Job specs</p>
+        <p class="mono head" data-edit="pages:work_page.specs_heading">{pages.work_page.specs_heading}</p>
         <dl>
-          <dt>Client</dt><dd data-edit={`work/${entry.id}:client`}>{d.client}</dd>
-          <dt>Location</dt><dd><span data-edit={`work/${entry.id}:city`}>{d.city}</span>{d.state && <>, <span data-edit={`work/${entry.id}:state`}>{d.state}</span></>}</dd>
-          <dt>Application</dt><dd>{applications[d.application]}</dd>
-          <dt>Spec</dt><dd data-edit={`work/${entry.id}:specs`}>{d.specs}</dd>
-          {d.year && <><dt>Year</dt><dd>{d.year}</dd></>}
+          <dt data-edit="pages:work_page.client_label">{pages.work_page.client_label}</dt><dd data-edit={`work/${entry.id}:client`}>{d.client}</dd>
+          <dt data-edit="pages:work_page.location_label">{pages.work_page.location_label}</dt><dd><span data-edit={`work/${entry.id}:city`}>{d.city}</span>{d.state && <>, <span data-edit={`work/${entry.id}:state`}>{d.state}</span></>}</dd>
+          <dt data-edit="pages:work_page.application_label">{pages.work_page.application_label}</dt><dd data-edit={`pages:applications.${d.application}`}>{applications[d.application]}</dd>
+          <dt data-edit="pages:work_page.spec_label">{pages.work_page.spec_label}</dt><dd data-edit={`work/${entry.id}:specs`}>{d.specs}</dd>
+          {d.year && <><dt data-edit="pages:work_page.year_label">{pages.work_page.year_label}</dt><dd>{d.year}</dd></>}
         </dl>
       </aside>
     </div>

@@ -1,12 +1,15 @@
+---
+import { pages } from '../lib/site';
+---
 <section class="pillars wrap">
   <div class="statement">
-    <p class="k">What we take off your plate</p>
-    <h2 class="h-display">You send a file, or an idea. We hand back an installed job.</h2>
+    <p class="k" data-edit="pages:pillars.eyebrow">{pages.pillars.eyebrow}</p>
+    <h2 class="h-display" data-edit="pages:pillars.heading">{pages.pillars.heading}</h2>
   </div>
   <div class="list">
-    <div><h3>Design &amp; pre-press</h3><p>Concepts, site surveys, landlord and permit drawings, color-managed proofs.</p></div>
-    <div><h3>Production</h3><p>The right fabricator for each job from a vetted national network. Inspected before it ships.</p></div>
-    <div><h3>Logistics &amp; install</h3><p>Freight, staging, certified crews in every state, completion photos from each site.</p></div>
+    {pages.pillars.items.map((item, i) => (
+      <div><h3 data-edit={`pages:pillars.items.${i}.title`}>{item.title}</h3><p data-edit={`pages:pillars.items.${i}.body`}>{item.body}</p></div>
+    ))}
   </div>
 </section>
 

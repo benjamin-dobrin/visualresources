@@ -1,9 +1,9 @@
 ---
 import { pages, url } from '../lib/site';
 const links = [
-  { href: '/work/', label: 'Work' },
-  { href: '/rollouts/', label: 'Rollouts' },
-  { href: '/about/', label: 'About' },
+  { href: '/work/', label: pages.links.work, edit: 'pages:links.work' },
+  { href: '/rollouts/', label: pages.links.rollouts, edit: 'pages:links.rollouts' },
+  { href: '/about/', label: pages.links.about, edit: 'pages:links.about' },
 ];
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
 ---
@@ -11,16 +11,16 @@ const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, 
   <a class="brand" href={url('/')} aria-label="Visual Resources, home">
     <img src={url('/images/logo.svg')} alt="Visual Resources" width="135" height="50" />
   </a>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="site-menu" data-edit="pages:nav.menu_button">{pages.nav.menu_button}</button>
   <nav id="site-menu" class="menu-panel">
     <ul>
       {links.map((l) => (
-        <li><a href={url(l.href)} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a></li>
+        <li><a href={url(l.href)} aria-current={path.startsWith(l.href) ? 'page' : undefined} data-edit={l.edit}>{l.label}</a></li>
       ))}
     </ul>
     <div class="right">
       <span class="mono where" data-edit="pages:nav.where">{pages.nav.where}</span>
-      <a class="btn btn-red" href={url('/start/')}>Start a project</a>
+      <a class="btn btn-red" href={url('/start/')} data-edit="pages:links.start">{pages.links.start}</a>
     </div>
   </nav>
 </header>

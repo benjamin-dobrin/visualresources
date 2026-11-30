@@ -8,7 +8,7 @@ const work = (await getCollection('work', (w) => !w.data.draft)).sort((a, b) => 
 ---
 <Base title="Work" description="Signage, graphics and environments produced and installed by Visual Resources, in Philadelphia, New York and across the country.">
   <div class="top wrap"><p class="k" data-edit="pages:work_index.eyebrow">{pages.work_index.eyebrow}</p></div>
-  <ProofSheet items={work} heading={pages.work_index.heading} headingEdit="pages:work_index.heading" sheet="PROOF SHEET · ALL" allLink={false} />
+  <ProofSheet items={work} heading={pages.work_index.heading} headingEdit="pages:work_index.heading" sheet={pages.proof_sheet.work_page_label} sheetEdit="pages:proof_sheet.work_page_label" allLink={false} />
   <StartProject heading={pages.start.heading_on_work_pages} headingEdit="pages:start.heading_on_work_pages" />
 </Base>
 <style>

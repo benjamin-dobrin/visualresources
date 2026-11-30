@@ -3,17 +3,9 @@ import CropMarks from './CropMarks.astro';
 import { site, pages, telHref } from '../lib/site';
 interface Props { heading?: string; headingEdit?: string; page?: boolean }
 const { heading = pages.start.heading, headingEdit = 'pages:start.heading', page = false } = Astro.props;
-const jobs = [
-  'Open or refresh a location',
-  'Roll out to multiple locations',
-  'Trade show or event',
-  'Campaign, retail or OOH graphics',
-  'Brand an interior',
-  'Construction site or barricade',
-  'Film, TV or photo set',
-  'Agency production partner',
-  'Not sure yet — need guidance',
-];
+const form = pages.start.form;
+/** Choices are stored one per line, so an editor can change them as plain text. */
+const choices = (lines: string) => lines.split('\n').map((line) => line.trim()).filter(Boolean);
 ---
 <section class:list={['start', 'wrap', { page }]} id="start">
   <CropMarks color="rgba(246,242,234,0.75)" inset="clamp(9px, 2.2vw, 24px)" size="clamp(16px, 3vw, 22px)" />
@@ -24,32 +16,32 @@ const jobs = [
     <div class="talk" id="talk">
       {site.booking_url ? <a class="book" href={site.booking_url} data-edit="pages:start.booking_label">{pages.start.booking_label}</a> : <span class="book" data-edit="pages:start.booking_label">{pages.start.booking_label}</span>}
       <span class="who"><span data-edit="site:contact.name">{site.contact.name}</span>, <span data-edit="site:contact.role">{site.contact.role.toLowerCase()}</span></span>
-      <a class="mono" href={telHref(site.contact.office)}><span data-edit="site:contact.office">{site.contact.office}</span> <span class="dim">office</span></a>
-      <a class="mono" href={telHref(site.contact.cell)}><span data-edit="site:contact.cell">{site.contact.cell}</span> <span class="dim">cell</span></a>
+      <a class="mono" href={telHref(site.contact.office)}><span data-edit="site:contact.office">{site.contact.office}</span> <span class="dim" data-edit="pages:start.office_label">{pages.start.office_label}</span></a>
+      <a class="mono" href={telHref(site.contact.cell)}><span data-edit="site:contact.cell">{site.contact.cell}</span> <span class="dim" data-edit="pages:start.cell_label">{pages.start.cell_label}</span></a>
       <a class="mono" href={`mailto:${site.email}`} data-edit="site:email">{site.email}</a>
       <span class="mono addr">{site.contact.address.map((line, i) => <>{i > 0 && ' · '}<span data-edit={`site:contact.address.${i}`}>{line}</span></>)}</span>
     </div>
   </div>
   <form class="form" id="intake" method="post" action={site.form_endpoint} novalidate>
-    <label><span class="lbl">Your name <span class="req">*</span></span><input name="name" type="text" required autocomplete="name" /></label>
-    <label><span class="lbl">Company</span><input name="business" type="text" autocomplete="organization" /></label>
-    <label><span class="lbl">Email <span class="req">*</span></span><input name="email" type="email" required autocomplete="email" /></label>
-    <label><span class="lbl">Phone</span><input name="phone" type="tel" autocomplete="tel" /></label>
-    <label><span class="lbl">What are you working on? <span class="req">*</span></span>
-      <select name="type" required><option value="">Select one…</option>{jobs.map((j) => <option>{j}</option>)}</select>
+    <label><span class="lbl"><span data-edit="pages:start.form.name_label">{form.name_label}</span> <span class="req">*</span></span><input name="name" type="text" required autocomplete="name" /></label>
+    <label><span class="lbl" data-edit="pages:start.form.company_label">{form.company_label}</span><input name="business" type="text" autocomplete="organization" /></label>
+    <label><span class="lbl"><span data-edit="pages:start.form.email_label">{form.email_label}</span> <span class="req">*</span></span><input name="email" type="email" required autocomplete="email" /></label>
+    <label><span class="lbl" data-edit="pages:start.form.phone_label">{form.phone_label}</span><input name="phone" type="tel" autocomplete="tel" /></label>
+    <label><span class="lbl"><span data-edit="pages:start.form.job_label">{form.job_label}</span> <span class="req">*</span></span>
+      <select name="type" required data-edit="pages:start.form.job_choices" data-edit-choices><option value="">{form.choose_prompt}</option>{choices(form.job_choices).map((choice) => <option>{choice}</option>)}</select>
     </label>
-    <label><span class="lbl">Where</span><input name="location" type="text" placeholder="City / site — nationwide OK" /></label>
-    <label><span class="lbl">Deadline</span>
-      <select name="timeline"><option value="">Select one…</option><option>ASAP / rush</option><option>Within a month</option><option>1–3 months</option><option>Just exploring</option></select>
+    <label><span class="lbl" data-edit="pages:start.form.where_label">{form.where_label}</span><input name="location" type="text" placeholder={form.where_placeholder} data-edit="pages:start.form.where_placeholder" data-edit-attribute="placeholder" /></label>
+    <label><span class="lbl" data-edit="pages:start.form.deadline_label">{form.deadline_label}</span>
+      <select name="timeline" data-edit="pages:start.form.deadline_choices" data-edit-choices><option value="">{form.choose_prompt}</option>{choices(form.deadline_choices).map((choice) => <option>{choice}</option>)}</select>
     </label>
-    <label><span class="lbl">Budget range (optional)</span>
-      <select name="budget"><option value="">Select one…</option><option>Under $1,000</option><option>$1,000 – $5,000</option><option>$5,000 – $15,000</option><option>$15,000 – $50,000</option><option>$50,000+</option><option>Not sure</option></select>
+    <label><span class="lbl" data-edit="pages:start.form.budget_label">{form.budget_label}</span>
+      <select name="budget" data-edit="pages:start.form.budget_choices" data-edit-choices><option value="">{form.choose_prompt}</option>{choices(form.budget_choices).map((choice) => <option>{choice}</option>)}</select>
     </label>
-    <label class="wide"><span class="lbl">Details <span class="req">*</span></span><textarea name="details" required rows="4"></textarea></label>
-    <label class="wide"><span class="lbl">Files</span><input name="files" type="url" placeholder="Paste a Drive, Dropbox or WeTransfer link" /></label>
-    <button class="btn btn-ink wide" type="submit">Send to a producer</button>
-    <p class="msg ok" role="status" hidden>Received. A producer will be in touch within one business day.</p>
-    <p class="msg err" role="alert" hidden>Something went wrong. Please email <a href={`mailto:${site.email}`}>{site.email}</a> instead.</p>
+    <label class="wide"><span class="lbl"><span data-edit="pages:start.form.details_label">{form.details_label}</span> <span class="req">*</span></span><textarea name="details" required rows="4"></textarea></label>
+    <label class="wide"><span class="lbl" data-edit="pages:start.form.files_label">{form.files_label}</span><input name="files" type="url" placeholder={form.files_placeholder} data-edit="pages:start.form.files_placeholder" data-edit-attribute="placeholder" /></label>
+    <button class="btn btn-ink wide" type="submit" data-sending-label={form.sending_button}><span data-edit="pages:start.form.send_button">{form.send_button}</span></button>
+    <p class="msg ok" role="status" hidden data-edit-reveal data-edit="pages:start.form.sent_message">{form.sent_message}</p>
+    <p class="msg err" role="alert" hidden data-edit-reveal><span data-edit="pages:start.form.error_before_email">{form.error_before_email}</span> <a href={`mailto:${site.email}`}>{site.email}</a> <span data-edit="pages:start.form.error_after_email">{form.error_after_email}</span></p>
   </form>
 </section>
 
@@ -88,7 +80,8 @@ const jobs = [
     const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     const ok = form.querySelector<HTMLElement>('.msg.ok')!;
     const err = form.querySelector<HTMLElement>('.msg.err')!;
-    btn.disabled = true; btn.textContent = 'Sending…';
+    const sendLabel = btn.innerHTML;
+    btn.disabled = true; btn.textContent = btn.dataset.sendingLabel ?? '';
     try {
       await fetch(form.action, { method: 'POST', body: new FormData(form) });
       err.hidden = true; ok.hidden = false; form.reset();
@@ -96,7 +89,7 @@ const jobs = [
     } catch {
       err.hidden = false;
     } finally {
-      btn.disabled = false; btn.textContent = 'Send to a producer';
+      btn.disabled = false; btn.innerHTML = sendLabel;
     }
   });
 </script>
