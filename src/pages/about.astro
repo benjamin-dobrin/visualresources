@@ -20,7 +20,7 @@ import { pages, paragraphs } from '../lib/site';
       ))}
     </div>
     <div class="side">
-      <Photo src={pages.about.portrait} tone="sand" label="PHOTO — portrait, or the producer on site." class="portrait" sizes="(max-width: 900px) 100vw, 33vw" edit="pages:about.portrait" />
+      <Photo src={pages.about.portrait} tone="sand" label={pages.about.portrait_caption} labelEdit="pages:about.portrait_caption" class="portrait" sizes="(max-width: 900px) 100vw, 33vw" edit="pages:about.portrait" />
       <dl>
         {pages.about.facts.map((fact, i) => <><dt class="mono" data-edit={`pages:about.facts.${i}.label`}>{fact.label}</dt><dd data-edit={`pages:about.facts.${i}.value`}>{fact.value}</dd></>)}
       </dl>

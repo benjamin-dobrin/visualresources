@@ -37,9 +37,10 @@
   // ---------- Reading and writing an element's text ----------
 
   const isMultiline = (element) => element.hasAttribute('data-edit-multiline');
-  // Placeholders and dropdown choices can't be typed into on the page, so they open a small dialog.
+  // Placeholders, dropdown choices and map labels can't be typed into on the page, so they open a small dialog.
   const editsAttribute = (element) => element.hasAttribute('data-edit-attribute');
   const editsChoices = (element) => element.hasAttribute('data-edit-choices');
+  const editsInDialog = (element) => editsAttribute(element) || editsChoices(element) || element.hasAttribute('data-edit-in-dialog');
   // The "Select one…" prompt has an empty value and is not one of the choices.
   const choiceOptions = (select) => [...select.options].filter((option) => option.value !== '');
 
@@ -78,7 +79,7 @@
     if (element.isContentEditable) return;
     const field = element.dataset.edit;
     originalText[field] ??= textOf(element);
-    if (editsAttribute(element) || editsChoices(element)) {
+    if (editsInDialog(element)) {
       editInDialog(element);
       return;
     }
@@ -118,7 +119,7 @@
     const element = event.target.closest('[data-edit]');
     if (!element) return;
     // Stops a dropdown from opening or an input from taking focus; the dialog edits it instead.
-    if (editsAttribute(element) || editsChoices(element)) event.preventDefault();
+    if (editsInDialog(element)) event.preventDefault();
     startEditing(element);
   }, true);
 
@@ -136,7 +137,7 @@
     const choices = editsChoices(element);
     dialog.querySelector('.website-editor-dialog-title').textContent = choices
       ? 'Dropdown choices, one per line'
-      : 'Grey hint text shown inside the empty box';
+      : editsAttribute(element) ? 'Grey hint text shown inside the empty box' : 'Map label';
     textarea.rows = choices ? 10 : 2;
     textarea.value = textOf(element);
     dialog.onclose = () => {
@@ -352,6 +353,8 @@
   style.textContent = `
     [data-edit] { outline: 1px dashed rgba(200, 16, 46, 0.35); outline-offset: 3px; cursor: text; }
     [data-edit]:hover { outline: 2px dashed ${BRAND_RED}; }
+    svg [data-edit] { text-decoration: underline dashed ${BRAND_RED}; cursor: pointer; }
+    svg .pin .label { opacity: 1; }
     [data-edit][contenteditable] { outline: 2px solid ${BRAND_RED}; background: rgba(255, 230, 0, 0.18); }
     .website-editor-changed { outline: 2px solid #e8a200 !important; }
     [data-edit-image] { position: relative; }

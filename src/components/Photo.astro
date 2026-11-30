@@ -17,8 +17,10 @@ interface Props {
   loading?: 'eager' | 'lazy';
   /** Click-to-edit marker for the field holding this photo's path, e.g. "site:hero_image". */
   edit?: string;
+  /** Click-to-edit marker for the field holding the caption shown until a photo is added. */
+  labelEdit?: string;
 }
-const { src, alt = '', label = 'Photo', tone = 'stone', sizes = '(max-width: 900px) 100vw, 50vw', class: cls = '', loading = 'lazy', edit } = Astro.props;
+const { src, alt = '', label = 'Photo', tone = 'stone', sizes = '(max-width: 900px) 100vw, 50vw', class: cls = '', loading = 'lazy', edit, labelEdit } = Astro.props;
 const img = typeof src === 'string' ? await resolveMedia(src) : src;
 const light = tone === 'light' || tone === 'sand';
 ---
@@ -26,7 +28,7 @@ const light = tone === 'light' || tone === 'sand';
   {img ? (
     <Image src={img} alt={alt} widths={[480, 960, 1440, 2000]} sizes={sizes} loading={loading} />
   ) : (
-    <span class="cap mono">{label}</span>
+    <span class="cap mono" data-edit={labelEdit}>{label}</span>
   )}
 </div>
 

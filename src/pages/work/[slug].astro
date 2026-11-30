@@ -23,7 +23,7 @@ const ogImage = heroImg
 <Base title={d.title} description={d.summary ?? `${d.title} — ${applications[d.application]} produced and installed by Visual Resources in ${place}.`} image={ogImage}>
   <article class="case wrap">
     <a class="mono crumb" href={url('/work/')} data-edit="pages:work_page.back_link">{pages.work_page.back_link}</a>
-    <p class="k k-red tag"><span data-edit={`pages:applications.${d.application}`}>{applications[d.application]}</span> · {place}</p>
+    <p class="k k-red tag"><span data-edit={`pages:applications.${d.application}`}>{applications[d.application]}</span> · <span data-edit={`work/${entry.id}:city`}>{d.city}</span>{d.state && <>, <span data-edit={`work/${entry.id}:state`}>{d.state}</span></>}</p>
     <h1 class="display" data-edit={`work/${entry.id}:title`}>{d.title}</h1>
     <Photo src={d.hero} alt={d.title} tone="stone" label={`PHOTO — hero. Your best wide shot of the finished ${d.title.toLowerCase()}.`} class="hero" sizes="100vw" loading="eager" edit={`work/${entry.id}:hero`} />
     <div class="body">
