@@ -41,7 +41,7 @@ const choices = (lines: string) => lines.split('\n').map((line) => line.trim()).
     <label class="wide"><span class="lbl" data-edit="pages:start.form.files_label">{form.files_label}</span><input name="files" type="url" placeholder={form.files_placeholder} data-edit="pages:start.form.files_placeholder" data-edit-attribute="placeholder" /></label>
     <button class="btn btn-ink wide" type="submit" data-sending-label={form.sending_button}><span data-edit="pages:start.form.send_button">{form.send_button}</span></button>
     <p class="msg ok" role="status" hidden data-edit-reveal data-edit="pages:start.form.sent_message">{form.sent_message}</p>
-    <p class="msg err" role="alert" hidden data-edit-reveal><span data-edit="pages:start.form.error_before_email">{form.error_before_email}</span> <a href={`mailto:${site.email}`}>{site.email}</a> <span data-edit="pages:start.form.error_after_email">{form.error_after_email}</span></p>
+    <p class="msg err" role="alert" hidden data-edit-reveal><span data-edit="pages:start.form.error_before_email">{form.error_before_email}</span> <a href={`mailto:${site.email}`} data-edit="site:email">{site.email}</a> <span data-edit="pages:start.form.error_after_email">{form.error_after_email}</span></p>
   </form>
 </section>
 

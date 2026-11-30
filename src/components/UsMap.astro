@@ -22,7 +22,7 @@ function project(lon: number, lat: number) {
   const { minx, maxy, scale, pad } = map.fit;
   return { x: (x - minx) * scale + pad, y: (maxy - y) * scale + pad };
 }
-const pins = cities.map((c) => ({ ...c, ...project(c.lon, c.lat) }));
+const pins = cities.map((c, index) => ({ ...c, index, ...project(c.lon, c.lat) }));
 const [W, H] = map.viewBox;
 const bases = pins.filter((p) => p.base).length;
 const installs = pins.length - bases;
@@ -34,7 +34,7 @@ const installs = pins.length - bases;
       <g class:list={['pin', { base: p.base }]} tabindex="0" transform={`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`}>
         {p.base && <circle class="ring" r="11"></circle>}
         <circle class="dot" r={p.base ? 5 : 3.2}></circle>
-        <text class="label" x={p.name === 'New York' ? 12 : 12} y={p.name === 'Philadelphia' ? 18 : -8}>{p.name}, {p.state}</text>
+        <text class="label" x={p.name === 'New York' ? 12 : 12} y={p.name === 'Philadelphia' ? 18 : -8}><tspan data-edit={`site:cities.${p.index}.name`} data-edit-in-dialog>{p.name}</tspan>, <tspan data-edit={`site:cities.${p.index}.state`} data-edit-in-dialog>{p.state}</tspan></text>
       </g>
     ))}
   </svg>
